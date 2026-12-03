@@ -20,7 +20,7 @@ FreshTray is a portable Windows app for logging time with your FreshBooks accoun
 
 1. Download the **.exe** from the [FreshTray 0.2 release](https://github.com/technicallyalex/FreshTray/releases/tag/v0.2). The ZIP also includes documentation and license notices.
 2. Keep it in a permanent folder and double-click it. **FreshTray is a portable app that doesn't require installation.**
-3. Open **Settings > FreshBooks connection** and follow the [setup guide](docs/SETUP.md). You need a FreshBooks account and your own FreshBooks developer application; the guide explains where to create it and which settings to use.
+3. Open **Settings > FreshBooks connection** and follow the [setup guide](docs/SETUP.md). Have your FreshBooks account ready. The guide walks you through creating your own FreshBooks developer application and connecting it to FreshTray.
 4. In **Log time**, choose your business and client, enter your hours and note, then select **Log time**.
 
 Requires Windows 10/11 x64. The executable is unsigned, so Windows may show a publisher warning.

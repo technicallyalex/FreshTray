@@ -53,4 +53,4 @@ The v0.1 portable ZIP was inspected without running it, and its SHA-256 matched 
 
 This inventory does not establish the precise versions/provenance of every bundled native library or a reproducible correspondence between source and executable. Verify the exact runtime's notices, including zlib and Microsoft redistribution requirements, and retain a versioned component inventory when preparing releases. Preserve the existing license texts and include updated notices with the next package; editing repository documentation does not modify already-published ZIPs.
 
-For security, accessibility, FreshBooks write behavior and environment-specific limits, see [SECURITY.md](SECURITY.md). AI assistance is described in the [README](../README.md#ai-disclosure); it neither relicenses dependencies nor establishes copyright ownership.
+For security, accessibility, FreshBooks write behavior and environment-specific limits, see [SECURITY.md](SECURITY.md). AI assistance is described in the [README](../README.md#ai-assistance); it neither relicenses dependencies nor establishes copyright ownership.

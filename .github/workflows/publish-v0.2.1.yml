@@ -1,0 +1,73 @@
+name: Publish FreshTray v0.2.1
+
+on:
+  push:
+    branches: ['codex/impeccable-release-v0.2.1']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-v0.2.1
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Build and verify packages
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\scripts\build.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath app/FreshTray.exe -Destination app/FreshTray-0.2.1.exe
+          .\.venv\Scripts\python.exe scripts/package-release.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          if-no-files-found: error
+          path: |
+            releases/FreshTray-0.2.1.exe
+            releases/FreshTray-0.2.1-Windows-x64.zip
+            releases/FreshTray-0.2.1*.sha256.txt
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+      - name: Verify and publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: v0.2.1
+          RELEASE_NOTES: "Shows the chosen date on the monthly Add time form and improves the setup documentation."
+        run: |
+          set -euo pipefail
+          files=()
+          while IFS= read -r -d '' file; do
+            test -s "$file"
+            files+=("$file")
+          done < <(find packages -type f -print0 | sort -z)
+          test "${#files[@]}" -ge 3
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo 'Release already exists. Refusing to replace it.' >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "${files[@]}" --target "$GITHUB_SHA" --draft --title "FreshTray v0.2.1" --notes "$RELEASE_NOTES"
+          gh release edit "$RELEASE_TAG" --draft=false --latest=false

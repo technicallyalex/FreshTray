@@ -11,7 +11,21 @@ ColumnLayout {
     spacing: Theme.compact ? 5 : compact ? 7 : 11
     function indexFor(items,value) { for(let i=0;i<items.length;i++) if(items[i].value===value) return i; return -1 }
     function put(key,value) { backend.setField(scope,key,value) }
-    Text { text: form.formData.editing ? "Edit time entry" : form.compact ? "Add time" : "Client & work"; color: Theme.ink; font.pixelSize: form.compact ? 18 : 15; font.bold: true }
+    Text {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        text: {
+            if (form.formData.editing) return "Edit time entry"
+            if (!form.compact) return "Client & work"
+            const day = form.formData.day || ""
+            if (form.scope !== "month" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return "Add time"
+            const displayDate = Qt.formatDate(new Date(day + "T12:00:00"), "MMM d")
+            return displayDate ? "Add time for " + displayDate : "Add time"
+        }
+        color: Theme.ink
+        font.pixelSize: form.compact ? 18 : 15
+        font.bold: true
+    }
     Text { Layout.fillWidth: true; visible: form.formData.billed; text: "Already billed. Billing status is retained. Review the related invoice after editing."; color: Theme.muted; font.pixelSize: 11; wrapMode: Text.WordWrap }
     ColumnLayout {
         Layout.fillWidth: true; spacing: 4

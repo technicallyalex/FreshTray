@@ -1,4 +1,9 @@
-# FreshTray
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/assets/brand/freshtray-logo-dark.svg">
+    <img alt="FreshTray" src="src/assets/brand/freshtray-logo.svg" width="290">
+  </picture>
+</h1>
 
 FreshTray is a portable Windows app for logging time with your FreshBooks account. Record your work, review your hours in a monthly calendar, and get a reminder when it is time to log your day.
 
